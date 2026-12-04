@@ -44,7 +44,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 20px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overscroll-behavior:none}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;background:#D6DBE4;color:var(--text);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
 [data-theme=dim] body{background:#0F131D}[data-theme=dark] body{background:#050608}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -370,6 +370,7 @@ svg.i.s{width:16px;height:16px}
 .ccchip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 10px;border-radius:15px;background:var(--card2);border:1px solid var(--line);font-size:13px;max-width:100%}
 .ccchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ccchip button{width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text3)}
+.mapwrap.sat .maplibregl-canvas,.bigmap.sat .maplibregl-canvas{filter:none!important}
 .mapwrap{position:relative;background:var(--m-ground);overflow:hidden}
 .mapwrap .ml{position:absolute;inset:0}
 .mapwrap .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:13px;gap:8px}
@@ -425,7 +426,7 @@ svg.i.s{width:16px;height:16px}
 .emobar{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:6px 8px;margin-bottom:10px}
 .emobar button{font-size:24px;width:40px;height:40px;border-radius:20px;transition:transform .12s}.emobar button:active{transform:scale(1.3)}
 .emogrid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:6px}.emogrid button{font-size:24px;height:42px;border-radius:10px}.emogrid button:active{background:var(--card2)}
-.mtoggle{height:30px;min-width:40px;padding:0 9px;border-radius:15px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--accent-tx);flex:none}
+.mtoggle{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:40px;padding:0 9px;border-radius:15px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--accent-tx);flex:none}
 .mk b{position:relative}
 .mk .mv{position:absolute;right:-4px;top:-4px;width:10px;height:10px;border-radius:5px;border:2px solid #fff}
 .mk .mv.r{background:#22C55E;animation:pulse 1.6s ease-out infinite}.mk .mv.s{background:#9CA3AF;border-radius:2px;width:9px;height:9px}
@@ -497,6 +498,23 @@ svg.i.s{width:16px;height:16px}
 .sentok.anim{animation:sokin .35s cubic-bezier(.2,.9,.3,1.2)}.sentok.anim circle{stroke-dasharray:101;stroke-dashoffset:101;animation:ckdraw .45s ease-out forwards}.sentok.anim path{stroke-dasharray:24;stroke-dashoffset:24;animation:ckdraw .3s .35s ease-out forwards}
 @keyframes ckdraw{to{stroke-dashoffset:0}}@keyframes sokin{from{opacity:0;transform:scale(.94)}}
 .acct{position:relative;width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent-tx);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-left:8px}.acct i{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;border:2px solid var(--page);background:#EA4335}.acct i.ol{background:#0F6CBD}
+.gwmock{position:relative;height:150px;border-radius:14px;background:#fff;border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow);color:#202124}
+.gwp{position:absolute;inset:0;padding:16px;transition:opacity .4s,transform .4s;display:flex;flex-direction:column;gap:8px}.gwmock[data-st="1"] .p0,.gwmock[data-st="0"] .p1{opacity:0;transform:translateY(8px);pointer-events:none}
+.gwic{color:#D93025;display:flex}.gwic svg{width:22px;height:22px}.gwh{font-size:15px;font-weight:600}.gwl{height:7px;border-radius:4px;background:#E8EAED;width:92%}.gwl.s{width:64%}
+.gwrow{display:flex;justify-content:space-between;align-items:center;margin-top:auto}.gwa{color:#1A73E8;font-size:13px;font-weight:600;padding:3px 6px;border-radius:6px;align-self:flex-start}.gwa.hit{box-shadow:0 0 0 2px #1A73E8;animation:gwpulse 1.4s ease-in-out infinite}.p1 .gwa{margin-top:auto}
+.gwbtn{background:#1A73E8;color:#fff;font-size:11.5px;font-weight:700;padding:7px 10px;border-radius:5px}
+@keyframes gwpulse{50%{box-shadow:0 0 0 5px rgba(26,115,232,.25)}}
+.gwsteps{display:flex;gap:8px;margin-top:10px}.gwstep{flex:1;display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text2);transition:all .3s}.gwstep b{width:20px;height:20px;border-radius:50%;background:var(--line2);color:var(--text);font-size:11.5px;display:flex;align-items:center;justify-content:center;flex:none;transition:all .3s}.gwstep.on{background:var(--accent-soft);color:var(--accent-tx);border-color:transparent}.gwstep.on b{background:var(--accent);color:var(--on-accent)}
+.mtoggle.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.mapexp{position:absolute;right:12px;bottom:12px;z-index:5;width:38px;height:38px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--text)}
+.bigmap{position:absolute;inset:0;z-index:65;background:var(--m-ground,#E5E7EB);animation:bmin .28s cubic-bezier(.2,.8,.2,1)}.bigmap.out{animation:bmout .2s ease forwards}
+@keyframes bmin{from{opacity:0;transform:scale(.96)}}@keyframes bmout{to{opacity:0;transform:scale(.97)}}
+.bigmap .bmm{position:absolute;inset:0}.bigmap .bmtop{position:absolute;left:12px;right:12px;top:12px;z-index:5;display:flex;align-items:center;gap:8px}
+.bigmap .bmtt{flex:1;min-width:0;background:var(--card);border-radius:14px;padding:7px 12px;box-shadow:var(--shadow)}.bigmap .bmtt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bigmap .bmtt span{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.bigmap .bmb{width:42px;height:42px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;flex:none;color:var(--text)}
+.bigmap .bmseg{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;background:var(--card);border-radius:14px;padding:4px;box-shadow:var(--shadow);gap:2px}
+.bigmap .bmseg button{height:36px;padding:0 16px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--text2);display:flex;align-items:center;gap:6px;transition:background-color .22s,color .22s}.bigmap .bmseg button.on{background:var(--accent);color:var(--on-accent)}
+.bigmap .bmfit{position:absolute;right:12px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:5}
 .subjh{font-size:20px;font-weight:700;letter-spacing:-.2px;padding:0 16px 10px;line-height:1.3}
 .mailbar{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);flex:none}
 .mailbar button{flex:1;height:40px;border-radius:20px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600}
@@ -776,6 +794,13 @@ const R=[
 ['dsp.sendLoad',`Send load to driver`,`Отправить груз водителю`,`Yukni haydovchiga yuborish`],['dsp.sentAt',`Load sent to the driver · {t}`,`Груз отправлен водителю · {t}`,`Yuk haydovchiga yuborildi · {t}`],['dsp.again',`Send again`,`Отправить снова`,`Qayta yuborish`],['dsp.notSent',`The driver hasn’t got this load yet`,`Водитель ещё не получил этот груз`,`Haydovchi bu yukni hali olmagan`],
 ['acct',`Mailbox`,`Почтовый ящик`,`Pochta qutisi`],
 ['c.sending',`Sending`,`Отправляется`,`Yuborilmoqda`],['c.sentTick',`Sent`,`Отправлено`,`Yuborildi`],
+['gw.title',`Google will show a warning — that’s expected`,`Google покажет предупреждение — это нормально`,`Google ogohlantirish ko‘rsatadi — bu normal`],
+['gw.sub',`Our app is new and Google’s review takes time. Until it’s done, Google shows this screen for every new app.`,`Наше приложение новое, а проверка Google занимает время. Пока она идёт, Google показывает этот экран для всех новых приложений.`,`Ilovamiz yangi, Google tekshiruvi esa vaqt oladi. U tugaguncha Google har bir yangi ilova uchun shu ekranni ko‘rsatadi.`],
+['gw.s1',`Tap “Advanced”`,`Нажмите «Advanced»`,`“Advanced”ni bosing`],['gw.s2',`Tap “Go to BOL Bot”`,`Нажмите «Go to BOL Bot»`,`“Go to BOL Bot”ni bosing`],
+['gw.unsafe',`“Unsafe” here only means “not reviewed yet”.`,`«Unsafe» здесь значит только «ещё не проверено».`,`“Unsafe” bu yerda faqat “hali tekshirilmagan” degani.`],
+['gw.b1',`The bot only sends emails you approve.`,`Бот отправляет только те письма, которые вы подтвердили.`,`Bot faqat siz tasdiqlagan xatlarni yuboradi.`],['gw.b2',`We don’t keep copies of your emails.`,`Мы не храним копии ваших писем.`,`Biz xatlaringiz nusxasini saqlamaymiz.`],['gw.b3',`Disconnect any time in Settings → Gmail.`,`Отключить можно в любой момент: Настройки → Gmail.`,`Istalgan payt uzish mumkin: Sozlamalar → Gmail.`],
+['gw.go',`Continue to Google`,`Перейти в Google`,`Google’ga o‘tish`],['gw.why',`Why is this safe? · 1-min video`,`Почему это безопасно? · видео 1 мин`,`Nega bu xavfsiz? · 1 daqiqalik video`],['gw.privacy',`Privacy policy`,`Политика конфиденциальности`,`Maxfiylik siyosati`],
+['mp.full',`Full screen map`,`Карта на весь экран`,`Xarita to‘liq ekranda`],['mp.map',`Map`,`Карта`,`Xarita`],['mp.sat',`Satellite`,`Спутник`,`Sun’iy yo‘ldosh`],['mp.close',`Close map`,`Закрыть карту`,`Xaritani yopish`],['mp.fit',`Show whole route`,`Показать весь маршрут`,`Butun yo‘nalishni ko‘rsatish`],
 ['mapLoading',`Loading map…`,`Загрузка карты…`,`Xarita yuklanmoqda…`],
 ['ontime',`On time this week`,`Вовремя за неделю`,`Bu hafta o‘z vaqtida`],
 ['papersWaiting',`{n} paper waiting‖{n} papers waiting`,`Ждёт {n} документ‖Ждут {n} документа‖Ждут {n} документов`,`Kutayotgan hujjatlar: {n}`],
@@ -912,7 +937,7 @@ const R=[
 ['k.Geotab',`In MyGeotab, create a new user just for BOL Bot.|Give it a read-only role.|Enter that user’s email, password and your database name here.`,`В MyGeotab создайте отдельного пользователя для BOL Bot.|Дайте ему роль «только чтение».|Введите здесь его email, пароль и имя базы.`,`MyGeotab’da BOL Bot uchun alohida foydalanuvchi yarating.|Unga “faqat o‘qish” rolini bering.|Shu yerga uning email, parol va baza nomini kiriting.`],
 ['k.Other ELD',`Send us your ELD’s name.|We check if it has an API and add it, usually within a week.`,`Пришлите нам название вашего ELD.|Мы проверим, есть ли API, и добавим — обычно за неделю.`,`ELD nomini bizga yuboring.|API bor-yo‘qligini tekshirib, odatda bir hafta ichida qo‘shamiz.`],
 ['otherEld',`Other ELD`,`Другой ELD`,`Boshqa ELD`],
-['i.gmail',`Tap Connect and pick your work Gmail.|Google may show “Google hasn’t verified this app”: tap Advanced → Continue. This is normal until Google finishes its review.|Allow “Read” and “Send”. The bot only sends what you approve.`,`Нажмите «Подключить» и выберите рабочий Gmail.|Google может показать «Google hasn’t verified this app»: нажмите Advanced → Continue. Это нормально, пока Google проверяет приложение.|Разрешите «Чтение» и «Отправку». Бот отправляет только то, что вы подтвердили.`,`“Ulash”ni bosing va ish Gmail’ingizni tanlang.|Google “Google hasn’t verified this app” deb chiqarishi mumkin: Advanced → Continue ni bosing. Google tekshiruvi tugaguncha bu normal.|“O‘qish” va “Yuborish”ga ruxsat bering. Bot faqat siz tasdiqlaganni yuboradi.`],
+['i.gmail',`Tap Connect and pick your work Gmail.|Google may show “Google hasn’t verified this app”: tap Advanced → Go to BOL Bot. This is normal until Google finishes its review.|Allow “Read” and “Send”. The bot only sends what you approve.`,`Нажмите «Подключить» и выберите рабочий Gmail.|Google может показать «Google hasn’t verified this app»: нажмите Advanced → Go to BOL Bot. Это нормально, пока Google проверяет приложение.|Разрешите «Чтение» и «Отправку». Бот отправляет только то, что вы подтвердили.`,`“Ulash”ni bosing va ish Gmail’ingizni tanlang.|Google “Google hasn’t verified this app” deb chiqarishi mumkin: Advanced → Go to BOL Bot ni bosing. Google tekshiruvi tugaguncha bu normal.|“O‘qish” va “Yuborish”ga ruxsat bering. Bot faqat siz tasdiqlaganni yuboradi.`],
 ['i.outlook',`Tap Connect and sign in with your Microsoft 365 email.|Allow “Read and send mail”.|If it says an admin must approve, send the link it shows to your IT admin.`,`Нажмите «Подключить» и войдите в почту Microsoft 365.|Разрешите «Чтение и отправку почты».|Если нужно согласие админа — отправьте показанную ссылку вашему IT-админу.`,`“Ulash”ni bosing va Microsoft 365 pochtangizga kiring.|“Pochtani o‘qish va yuborish”ga ruxsat bering.|Admin ruxsati kerak desa, ko‘rsatilgan havolani IT adminingizga yuboring.`],
 ['i.board',`Tap “Choose sheet” and pick your load board in Google Drive. The bot gets access to that one file only.|Or paste the Sheet link if it’s shared with your work email.|The bot reads the layout once and shows you 3 loads to check. Tap ✓ if they’re right.`,`Нажмите «Выбрать таблицу» и выберите доску грузов в Google Drive. Бот получит доступ только к этому файлу.|Или вставьте ссылку на таблицу, если она открыта для вашей рабочей почты.|Бот один раз читает структуру и показывает 3 груза для проверки. Нажмите ✓, если всё верно.`,`“Jadvalni tanlash”ni bosing va Google Drive’dan yuk doskangizni tanlang. Bot faqat shu faylga kiradi.|Yoki jadval havolasini qo‘ying, agar u ish pochtangizga ochiq bo‘lsa.|Bot tuzilishni bir marta o‘qiydi va tekshirish uchun 3 ta yukni ko‘rsatadi. To‘g‘ri bo‘lsa ✓ ni bosing.`],
 ['boardT',`Connect your load board`,`Подключите таблицу грузов`,`Yuklar jadvalini ulang`],['boardText',`Optional. With it, the bot knows which truck each load is on without asking.`,`Необязательно. С ней бот сам знает, на какой машине груз, и не переспрашивает.`,`Ixtiyoriy. U bilan bot qaysi yuk qaysi mashinada ekanini so‘ramay biladi.`],
@@ -967,6 +992,7 @@ const P={
  grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
  map:'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
  belloff:'<path d="M8.5 5.6A6 6 0 0 1 18 11v4"/><path d="M6 11v5.5L4.5 18H17"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M3 3l18 18"/>',
+expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',shrink:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
 bell:'<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',back:'<path d="M15 18l-6-6 6-6"/>',chev:'<path d="M9.5 6l6 6-6 6"/>',down:'<path d="M6 9.5l6 6 6-6"/>',
  copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',
@@ -1208,15 +1234,15 @@ function updLine(cls=''){const m=Math.floor((Date.now()-S_UPD.t)/60000);return `
 function doRefresh(){const b=document.querySelectorAll('.updb');b.forEach(e=>e.classList.add('spin'));setTimeout(()=>{S_UPD.t=Date.now();render(true);tk('upd.done',0,'checkc')},700)}
 setInterval(()=>{const e=document.getElementById('updtx');if(e){const m=Math.floor((Date.now()-S_UPD.t)/60000);e.textContent=m<1?t('upd.now'):t('upd.min',{n:m})}},20000);
 /* pull to refresh on the main tabs */
-(()=>{let y0=null,dy=0;const lim=64;document.addEventListener('touchstart',e=>{const el=sc();if(!el||!el.contains(e.target)||el.scrollTop>0||!isRoot(cur())){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
- document.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);let p=document.getElementById('ptr');if(!p&&dy>8){document.getElementById('layer').insertAdjacentHTML('beforeend',`<div id="ptr" class="ptr">${ic('refresh','s')}</div>`);p=document.getElementById('ptr')}if(p){const k=Math.min(1,dy/lim);p.style.transform=`translate(-50%,${Math.min(dy,90)*0.6}px) rotate(${k*270}deg)`;p.style.opacity=k;p.classList.toggle('ready',dy>lim)}},{passive:true});
+(()=>{let y0=null,x0=0,dy=0;const lim=80;document.addEventListener('touchstart',e=>{const el=sc();if(!el||!el.contains(e.target)||el.scrollTop>0||!isRoot(cur())||e.target.closest('.mapwrap,.maplibregl-map,.chips,.slides,.pcards,.seg,.dspt,input,textarea')||document.querySelector('#layer .overlay,#layer .bigmap')){y0=null;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(y0===null)return;if(sc().scrollTop>0||Math.abs(e.touches[0].clientX-x0)>Math.abs(e.touches[0].clientY-y0)+6){y0=null;const p0=document.getElementById('ptr');if(p0)p0.remove();return}dy=Math.max(0,e.touches[0].clientY-y0);let p=document.getElementById('ptr');if(!p&&dy>8){document.getElementById('layer').insertAdjacentHTML('beforeend',`<div id="ptr" class="ptr">${ic('refresh','s')}</div>`);p=document.getElementById('ptr')}if(p){const k=Math.min(1,dy/lim);p.style.transform=`translate(-50%,${Math.min(dy,90)*0.6}px) rotate(${k*270}deg)`;p.style.opacity=k;p.classList.toggle('ready',dy>lim)}},{passive:true});
  document.addEventListener('touchend',()=>{const p=document.getElementById('ptr');if(y0!==null&&dy>lim&&p){p.classList.add('spin');setTimeout(()=>{p.remove();S_UPD.t=Date.now();render(true);tk('upd.done',0,'checkc')},700)}else if(p)p.remove();y0=null;dy=0})})();
 const LS=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
 const TPL_DEF={tDrvBol:'{type}: {load}',tDrvSeal:'Is there a seal on the trailer? If yes, please send a photo of it.',tDrvGtg:'✅ GTG - broker confirmed. Drive safe!',tDrvMorning:'Good morning! What’s your ETA?',tplPickup:'Hello,\n\nThe load was picked up, are we GTG?\nBOL attached.\n\nThanks,\n{company} dispatch',tplDelivery:'Hello,\n\nThe load was delivered. POD attached.\n\nThanks,\n{company} dispatch',tplSubject:'{pickup_city} > {delivery_city} | {load}',signature:'Madina Rasulova\nDispatch · Demo Freight LLC\n(555) 010-2345 · MC 000000'};
 const SET_DEF0={hours:true,weekend:false,start:8,end:17,tz:'New York',drvReplies:true,morning:true,asks:true,quiet:true,lang:true,late:30,stopped:11,gtg:true,rcpdf:false,clock24:true,lateOn:true,stopOn:true,podRemind:true,nightHold:true,testMode:false,paused:null,morningAt:8,gchat:false,emptyAlert:true,cards:'both',undo:5,ccList:['dispatch@demofreight.example'],...TPL_DEF};const SET_DEF=SET_DEF0;
 const JS=(k,d)=>{try{const v=JSON.parse(LS(k,'null'));return Object.assign(Array.isArray(d)?[]:{},d,v&&typeof v==='object'&&!Array.isArray(v)?v:{})}catch(e){return d}};
 const S0LOG=(()=>{try{return JSON.parse(localStorage.getItem('bb-log')||'[]')}catch(e){return []}})();
-const S={sub:(()=>{try{const v=JSON.parse(localStorage.getItem('bb-sub'));if(v&&v.tier)return v}catch(e){}return {tier:'trial',left:9,cycle:'m',trucks:12,inv:[{title:'Free trial',d:'Nov 25, 2026',sum:0}]}})(),log:S0LOG,theme:LS('bb-theme','light'),lang:['en','ru','uz'].includes(LS('bb-lang','en'))?LS('bb-lang','en'):'en',motion:LS('bb-motion','on'),accent:LS('bb-accent','teal'),mapStyle:LS('bb-map','3d')==='flat'?'flat':'3d',company:(()=>{const c=+LS('bb-co','0');return c>=0&&c<=2&&Number.isInteger(c)?c:0})(),
+const S={sat:LS('bb-sat','')==='1',sub:(()=>{try{const v=JSON.parse(localStorage.getItem('bb-sub'));if(v&&v.tier)return v}catch(e){}return {tier:'trial',left:9,cycle:'m',trucks:12,inv:[{title:'Free trial',d:'Nov 25, 2026',sum:0}]}})(),log:S0LOG,theme:LS('bb-theme','light'),lang:['en','ru','uz'].includes(LS('bb-lang','en'))?LS('bb-lang','en'):'en',motion:LS('bb-motion','on'),accent:LS('bb-accent','teal'),mapStyle:LS('bb-map','3d')==='flat'?'flat':'3d',company:(()=>{const c=+LS('bb-co','0');return c>=0&&c<=2&&Number.isInteger(c)?c:0})(),
  filter:'all',q:'',mailFilter:'all',mailTab:'email',notifFilter:'all',demo:'normal',histAll:{},mapSel:null,
  set:JS('bb-set',SET_DEF),drafts:(()=>{try{const d=JSON.parse(LS('bb-drafts','[]'));return Array.isArray(d)?d.filter(x=>x&&x.id):[]}catch(e){return []}})(),
  conn:JS('bb-conn',{gmail:1,outlook:0,track:'Samsara',board:0}),me:JS('bb-me',{name:'Madina Rasulova',phone:'(555) 010-2345',email:'madina@demofreight.example',user:'@madina_dispatch'}),stats:{papers:9,emails:7},sel:{},sent:{},sending:{},edits:{}};
@@ -1259,7 +1285,7 @@ const ROOT=['trucks','approvals','map','mail','more'];
 const isRoot=h=>{const p=h.replace('#/','').split(/[/?]/);return p.length===1&&ROOT.includes(p[0])};
 let expectHash=null;
 function setHash(h){if(cur()===h)return;expectHash=h;location.hash=h}
-function go(h){ if(h===cur()){render(true);return}
+function go(h){ closeBig(true); if(h===cur()){render(true);return}
   SCROLL[cur()]=sc().scrollTop; closeSheet();
   if(isRoot(h)){const ri=x=>ROOT.indexOf(x.replace('#/','').split(/[/?]/)[0]);const f=isRoot(cur())?ri(cur()):-1,to=ri(h);NAV.length=0;navMode=f<0?'fade':to>f?'tabr':'tabl';setHash(h);render(false,SCROLL[h]||0);return}
   NAV.push(cur());navMode='push';setHash(h);render(false,0)}
@@ -1286,11 +1312,27 @@ function morph(a,b){
     a.insertBefore(fresh(y),x);ac.splice(i,0,y);fadeOut(x);ac.splice(i+1,1)}
   for(;i<ac.length;i++)fadeOut(ac[i])}
 function setHTML(el,html){if(!el.firstChild){el.innerHTML=html;return}const tmp=el.cloneNode(false);tmp.innerHTML=html;morph(el,tmp)}
+/* full-screen map for one truck */
+let BIG=null;
+function openBigMap(n){const x=truck(n);if(!x)return;closeBig(true);const l=document.getElementById('layer');
+  l.insertAdjacentHTML('beforeend',`<div class="bigmap ${S.sat?'sat':''}" role="dialog" aria-label="${esc(t('mp.full'))}"><div class="bmm" id="bmm"></div>
+   <div class="bmtop"><button class="bmb" aria-label="${esc(t('mp.close'))}" onclick="closeBig()">${ic('shrink','s')}</button><div class="bmtt"><b>${esc(t('truckN',{n:x.n}))} · ${esc(x.dr)}</b><span>${x.stops?esc(x.stops[0][0])+' → '+esc(x.stops.at(-1)[0]):esc(x.at||'')}${x.mv&&S.conn.track?' · '+esc(mvText(x)):''}</span></div></div>
+   <div class="bmseg" id="bmseg">${[['map','map','mp.map'],['sat','layers','mp.sat']].map(([k,i,l])=>`<button class="${(S.sat?'sat':'map')===k?'on':''}" onclick="setSat(${k==='sat'})">${ic(i,'s')}${t(l)}</button>`).join('')}</div>
+   ${x.stops?`<button class="bmb bmfit" aria-label="${esc(t('mp.fit'))}" onclick="bigFit()">${ic('target','s')}</button>`:''}</div>`);
+  BIG={n:x.n,view:null};bigBuild()}
+function bigBuild(){const x=truck(BIG.n);const host=document.getElementById('bmm');if(!host||!x)return;
+  loadML(()=>{if(!host.isConnected)return;const map=new maplibregl.Map({container:host,style:styleUrl(),center:[-92,37.5],zoom:3.3,fadeDuration:0,pixelRatio:Math.min(2,devicePixelRatio||1),antialias:false,cancelPendingTileRequestsWhileZooming:true,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+    map.touchZoomRotate.disableRotation();BIG.map=map;BIG.ctx={};map.on('error',()=>{});
+    if(x.stops)buildTruckMap(x,BIG.ctx)(map);else if(CITYLL[x.at])buildDotMap(CITYLL[x.at])(map);
+    if(BIG.view)map.jumpTo(BIG.view)})}
+function bigRebuild(){if(!BIG||!BIG.map)return;BIG.view={center:BIG.map.getCenter(),zoom:BIG.map.getZoom()};try{BIG.map.remove()}catch(e){}const bm=document.querySelector('#layer .bigmap');if(bm){bm.classList.toggle('sat',S.sat);const sg=document.getElementById('bmseg');if(sg)[...sg.children].forEach((b,i)=>b.classList.toggle('on',(i===1)===S.sat))}bigBuild()}
+function bigFit(){const x=truck(BIG&&BIG.n);if(!x||!x.stops||!BIG.map)return;const b=new maplibregl.LngLatBounds();stopLL(x).forEach(c=>b.extend(c));BIG.map.fitBounds(b,{padding:{top:90,bottom:90,left:50,right:50},maxZoom:9,duration:600})}
+function closeBig(now){const bm=document.querySelector('#layer .bigmap');if(!bm)return;const m=BIG&&BIG.map;BIG=null;if(now){try{m&&m.remove()}catch(e){}bm.remove();return}bm.classList.add('out');setTimeout(()=>{try{m&&m.remove()}catch(e){}bm.remove()},200)}
 function swapTo(h){SCROLL[cur()]=sc().scrollTop;closeSheet();navMode='push';setHash(h);render(false,0)}
-function back(fallback){ SCROLL[cur()]=sc().scrollTop; closeSheet();
+function back(fallback){ if(document.querySelector('#layer .bigmap')){closeBig();return} SCROLL[cur()]=sc().scrollTop; closeSheet();
   const prev=NAV.pop()||fallback||'#/trucks';navMode='pop';setHash(prev);render(false,SCROLL[prev]||0)}
 window.addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.name==='AbortError')e.preventDefault()});
-window.addEventListener('hashchange',()=>{closeSheet(); if(expectHash&&cur()===expectHash){expectHash=null;return}
+window.addEventListener('hashchange',()=>{closeSheet();closeBig(true); if(expectHash&&cur()===expectHash){expectHash=null;return}
   // browser back/forward: treat as back when it matches the stack
   const h=cur(); if(NAV.length&&NAV[NAV.length-1]===h){NAV.pop();navMode='pop';render(false,SCROLL[h]||0)} else {NAV.length=0;navMode='fade';render(false,SCROLL[h]||0)} });
 
@@ -1339,10 +1381,12 @@ function loadML(ok,fail){if(window.maplibregl){ok();return}ML_Q.push([ok,fail]);
   const s=document.createElement('script');s.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
   s.onload=()=>{ML_Q.splice(0).forEach(q=>q[0]())};s.onerror=()=>{s.remove();l.remove();setTimeout(()=>{ML_STATE=0},10000);ML_Q.splice(0).forEach(q=>q[1]&&q[1]())};document.head.appendChild(s)}
 const themeNow=()=>document.documentElement.dataset.theme;
-const styleUrl=()=>'https://tiles.openfreemap.org/styles/'+({light:'positron',dim:'dark',dark:'dark'}[themeNow()]||'positron');
+const SAT_STYLE={version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'},lbl:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19},rd:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19}},layers:[{id:'sat',type:'raster',source:'sat'},{id:'rd',type:'raster',source:'rd',paint:{'raster-opacity':.7}},{id:'lbl',type:'raster',source:'lbl'}]};
+const styleUrl=()=>S.sat?SAT_STYLE:'https://tiles.openfreemap.org/styles/'+({light:'positron',dim:'dark',dark:'dark'}[themeNow()]||'positron');
+function setSat(v){S.sat=!!v;save('bb-sat',S.sat?'1':'');if(document.querySelector('#layer .bigmap'))bigRebuild();render(true)}
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let CURMAP=null;const ROUTES={};
-function mapBox(name,h){return `<div class="mapwrap" data-map="${name}|${themeNow()}|${S.mapStyle}|${S.accent}" style="height:${h}px"><div class="msg">${t('mapLoading')}</div></div>`}
+function mapBox(name,h){return `<div class="mapwrap ${S.sat?'sat':''}" data-map="${name}|${themeNow()}|${S.mapStyle}|${S.accent}|${S.sat?'sat':'map'}" style="height:${h}px"><div class="msg">${t('mapLoading')}</div></div>`}
 function dropMap(m){try{if(m.isStyleLoaded&&m.isStyleLoaded())m.remove();else m.once('load',()=>{try{m.remove()}catch(e){}})}catch(e){}}
 function mountMap(build){
   const ph=document.querySelector('[data-map]');
@@ -1372,7 +1416,7 @@ function truckLL(x){if(!x.stops)return x.st==='off'?null:CITYLL[x.at];if(x.st===
 function fetchRoute(x,cb){if(ROUTES[x.n]){cb(ROUTES[x.n]);return}
   const q=stopLL(x).map(c=>c.join(',')).join(';');
   fetch(`https://router.project-osrm.org/route/v1/driving/${q}?overview=simplified&geometries=geojson`).then(r=>r.json()).then(j=>{const c=j.routes&&j.routes[0]&&j.routes[0].geometry.coordinates;if(c){ROUTES[x.n]=c;cb(c)}}).catch(()=>{})}
-function buildTruckMap(x){return map=>{
+function buildTruckMap(x,ctx0){return map=>{const ctx=ctx0||CURMAP;
   const acc=cssv('--accent');const stops=stopLL(x);
   const draw=(coords)=>{const {pt,done}=lineAlong(coords,(x.prog||0)/100);
     const set=(id,c)=>{const src=map.getSource(id);const data={type:'Feature',geometry:{type:'LineString',coordinates:c}};if(src)src.setData(data);else map.addSource(id,{type:'geojson',data})};
@@ -1380,10 +1424,10 @@ function buildTruckMap(x){return map=>{
     if(!map.getLayer('route-case')){map.addLayer({id:'route-case',type:'line',source:'route',paint:{'line-color':'#ffffff','line-width':8,'line-opacity':.85},layout:{'line-cap':'round','line-join':'round'}});
       map.addLayer({id:'route-base',type:'line',source:'route',paint:{'line-color':acc,'line-width':5,'line-opacity':.3},layout:{'line-cap':'round','line-join':'round'}});
       map.addLayer({id:'route-done',type:'line',source:'done',paint:{'line-color':acc,'line-width':5},layout:{'line-cap':'round','line-join':'round'}})}
-    if(CURMAP&&CURMAP.truckMk)CURMAP.truckMk.setLngLat(pt)};
+    if(ctx&&ctx.truckMk)ctx.truckMk.setLngLat(pt)};
   map.on('load',()=>{draw(ROUTES[x.n]||stops);fetchRoute(x,c=>{if(map.getStyle())draw(c)})});
   stops.forEach((c,i)=>new maplibregl.Marker({element:el(`<div class="stopm ${i===stops.length-1?'end':''}"></div>`)}).setLngLat(c).addTo(map));
-  if(S.conn.track&&x.prog>0&&x.prog<100){const mk=new maplibregl.Marker({element:truckEl(x,false,false)}).setLngLat(lineAlong(ROUTES[x.n]||stops,x.prog/100).pt).addTo(map);CURMAP.truckMk=mk}
+  if(S.conn.track&&x.prog>0&&x.prog<100){const mk=new maplibregl.Marker({element:truckEl(x,false,false)}).setLngLat(lineAlong(ROUTES[x.n]||stops,x.prog/100).pt).addTo(map);ctx.truckMk=mk}
   const b=new maplibregl.LngLatBounds();stops.forEach(c=>b.extend(c));map.fitBounds(b,{padding:{top:70,bottom:56,left:44,right:44},maxZoom:8,duration:0});
 }}
 function buildDotMap(ll){return map=>{new maplibregl.Marker({element:el(`<div class="tkm" style="background:var(--warn)">${ic('pin')}</div>`)}).setLngLat(ll).addTo(map);map.jumpTo({center:ll,zoom:9})}}
@@ -1472,7 +1516,7 @@ function scrTruck(n){
   }
   const s=x.stops;const step=x.st==='delivered'?3:x.prog>0?2:1;
   const h=histOf(x);const showAll=S.histAll[x.n];const hv=showAll?h:h.slice(-3);
-  return `<div class="stickyback">${topbar(esc(t('truckN',{n:x.n}))+'<small>'+esc(x.dr)+'</small>','#/trucks')}<button class="back floatback" aria-label="${esc(t('back'))}" onclick="back('#/trucks')">${ic('back')}</button></div><div style="position:relative">${mapBox('truck-'+x.n,x.st==='late'&&S.conn.track?150:200)}${hasTrack&&x.mv?`<div class="livebadge"><i style="${x.mv&&!x.mv.r?'background:#9CA3AF':''}"></i>${x.mv?mvText(x):t('live',{t:ago(x.last)})}${x.last&&((x.last[1]==='m'&&x.last[0]>=20)||x.last[1]!=='m')?` · <span style="color:var(--warn-tx)">${t('gpsOld',{t:ago(x.last)})}</span>`:''}</div>`:''}</div>
+  return `<div class="stickyback">${topbar(esc(t('truckN',{n:x.n}))+'<small>'+esc(x.dr)+'</small>','#/trucks')}<button class="back floatback" aria-label="${esc(t('back'))}" onclick="back('#/trucks')">${ic('back')}</button></div><div style="position:relative">${mapBox('truck-'+x.n,x.st==='late'&&S.conn.track?150:200)}<button class="mapexp" aria-label="${esc(t('mp.full'))}" onclick="openBigMap('${esc(x.n)}')">${ic('expand','s')}</button>${hasTrack&&x.mv?`<div class="livebadge"><i style="${x.mv&&!x.mv.r?'background:#9CA3AF':''}"></i>${x.mv?mvText(x):t('live',{t:ago(x.last)})}${x.last&&((x.last[1]==='m'&&x.last[0]>=20)||x.last[1]!=='m')?` · <span style="color:var(--warn-tx)">${t('gpsOld',{t:ago(x.last)})}</span>`:''}</div>`:''}</div>
   <div class="sheet"><div class="grab"></div>
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div style="min-width:0"><div class="t2">${t('truckN',{n:x.n})} · ${esc(x.dr)}</div><div style="font-size:19px;font-weight:700;letter-spacing:-.2px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(s[0][0])} → ${esc(s[s.length-1][0])}</div></div><span style="margin-left:auto">${pill(x)}</span></div>
     ${x.st==='late'&&S.conn.track?`<div style="margin-bottom:10px"><div class="banner bad">${ic('clock','s')}<span class="grow"><b>${t('lateBy',{t:t('min',{n:x.lateMin})})}</b> · ${t('newEta',{t:'12:40'})}</span></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" style="height:40px;font-size:14px" onclick="go('#/compose?late=${x.n}')">${ic('mail','s')} ${t('emailBrokerBtn')}</button><button class="btn sec" style="height:40px;font-size:14px" onclick="drvQ('${x.n}','why',0,()=>{truck('${x.n}').askedWhy=nowHM();render(true)})">${ic('msg','s')} ${t('askWhy')}</button></div>${x.lateMailed||x.askedWhy?`<div class="t2" style="margin-top:6px">${x.lateMailed?'✓ '+t('brokerMailed',{t:x.lateMailed}):''}${x.lateMailed&&x.askedWhy?' · ':''}${x.askedWhy?'✓ '+t('driverAsked',{t:x.askedWhy}):''}</div>`:''}</div>`:''}
@@ -1781,7 +1825,7 @@ function scrMap(){
   if(!S.conn.track)return `<div class="big">${t('nav.map')}</div><div class="empty">${t('trNote')}</div>`;
   const list=T.filter(x=>x.st!=='off');
   return `<div style="position:relative">${mapBox('fleet',470)}
-   <div style="position:absolute;left:12px;right:12px;top:10px;z-index:5;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:7px 8px 7px 12px;box-shadow:var(--shadow)"><div style="flex:1;min-width:0"><div class="t1">${t('nav.map')}</div><div class="t2">${t('map.sub',{n:list.length,p:S.conn.track})}</div></div><button class="mtoggle" aria-label="${esc(t('mapStyle'))}" onclick="setMapStyle(S.mapStyle==='3d'?'flat':'3d')">${S.mapStyle==='3d'?'3D':'2D'}</button></div>
+   <div style="position:absolute;left:12px;right:12px;top:10px;z-index:5;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:7px 8px 7px 12px;box-shadow:var(--shadow)"><div style="flex:1;min-width:0"><div class="t1">${t('nav.map')}</div><div class="t2">${t('map.sub',{n:list.length,p:S.conn.track})}</div></div><button class="mtoggle ${S.sat?'on':''}" aria-pressed="${S.sat}" aria-label="${esc(t('mp.sat'))}" title="${esc(t('mp.sat'))}" onclick="setSat(!S.sat)">${ic('layers','s')}</button><button class="mtoggle" aria-label="${esc(t('mapStyle'))}" onclick="setMapStyle(S.mapStyle==='3d'?'flat':'3d')">${S.mapStyle==='3d'?'3D':'2D'}</button></div>
    <button class="legend" style="border:0;cursor:pointer" onclick="sheet(legendSheet())">${ic('info','s')} ${t('legendTitle')}</button>
   </div>
   <div class="pad" style="margin-top:-30px;position:relative;z-index:6"><div id="mapsel">${mapSelCard()}</div>
@@ -1948,7 +1992,16 @@ function removeLoad(n){APPR.forEach(a=>{if(a.truck==n&&!S.sent[a.id]){if(S.sendi
 function rcSheet(n){return `<h3>${t('qa.rc')}</h3><div class="sub" style="margin:0 4px 12px">${t('rcSub')}</div><button class="photo" style="height:140px;border-style:dashed" onclick="closeSheet();tk('rcRead',0,'file')"><span style="display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text2)">${ic('upload')}${t('chooseFile')}</span></button>`}
 function signOutQ(k,name){const mail=k==='gmail'||k==='outlook';sheet(`<h3>${t(mail?'signOutQ':'disconnectQ',{p:name})}</h3><div class="sub" style="margin:0 4px 14px">${t(mail?'so.gmail':'so.'+k)}</div><button class="btn primary" style="background:var(--bad)" onclick="doSignOut('${k}','${name}')">${t(mail?'signOut':'disconnect')}</button><button class="btn ghost" style="margin-top:6px" onclick="closeSheet()">${t('keepCard')}</button>`)}
 function doSignOut(k,name){logAct('Disconnected: '+name);if(k==='gchat'){S.set.gchat=false;S.mailTab='email'}else if(k==='track')S.conn.track=null;else S.conn[k]=0;persist();closeSheet();tk('signedOut',{p:name},'x');render(true)}
-function signInSim(k){sheet(`<h3>${t('gmailSignIn')}</h3><div class="sub" style="margin:0 4px 14px">${t('gSignSub')}</div><button class="btn primary" onclick="S.conn.${k}=1;persist();closeSheet();tk('saved',0,'link');render(true)">${t('signIn')}</button>`)}
+function gWarn(k){S.gw={k,st:0};sheet(gwHTML());clearInterval(window.__gwT);window.__gwT=setInterval(()=>{const m=document.getElementById('gwmock');if(!m){clearInterval(window.__gwT);return}S.gw.st=1-S.gw.st;m.dataset.st=S.gw.st;document.querySelectorAll('.gwstep').forEach((e,i)=>e.classList.toggle('on',i===S.gw.st))},2200)}
+function gwHTML(){return `<h3>${t('gw.title')}</h3><div class="sub" style="margin:0 4px 12px">${t('gw.sub')}</div>
+ <div class="gwmock" id="gwmock" data-st="0" aria-hidden="true"><div class="gwp p0"><div class="gwic">${ic('alert')}</div><div class="gwh">Google hasn’t verified this app</div><div class="gwl"></div><div class="gwl s"></div><div class="gwrow"><span class="gwa hit">Advanced</span><span class="gwbtn">BACK TO SAFETY</span></div></div>
+  <div class="gwp p1"><div class="gwl"></div><div class="gwl s"></div><div class="gwl"></div><span class="gwa hit">Go to BOL Bot (unsafe)</span></div></div>
+ <div class="gwsteps"><div class="gwstep on"><b>1</b>${t('gw.s1')}</div><div class="gwstep"><b>2</b>${t('gw.s2')}</div></div>
+ <div class="t2 wrap" style="margin:8px 4px 0;text-align:center">${t('gw.unsafe')}</div>
+ <div class="card" style="margin-top:12px">${['gw.b1','gw.b2','gw.b3'].map(k=>`<div class="check"><span class="ok">${ic('checkc')}</span><div>${t(k)}</div></div>`).join('')}</div>
+ <button class="btn primary" style="margin-top:14px" onclick="clearInterval(window.__gwT);signInSim('${S.gw.k}',1)">${t('gw.go')} ${ic('chev','s')}</button>
+ <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1.4" onclick="tk('videoPlays',0,'play')">${ic('play','s')} ${t('gw.why')}</button><button class="btn ghost" style="flex:1" onclick="window.open('https://shakhzod007.github.io/bolbot/privacy.html','_blank')">${t('gw.privacy')}</button></div>`}
+function signInSim(k,ok){if(k==='gmail'&&!ok){gWarn(k);return}sheet(`<h3>${t('gmailSignIn')}</h3><div class="sub" style="margin:0 4px 14px">${t('gSignSub')}</div><button class="btn primary" onclick="S.conn.${k}=1;persist();closeSheet();tk('saved',0,'link');render(true)">${t('signIn')}</button>`)}
 function drivePicker(){const files=[['Dispatch board 2026','Dec 2'],['Dispatch board 2025','Nov 30'],['Driver payroll','Nov 28'],['Fuel log','Nov 20']];return `<h3>${t('bd.pick')}</h3><div class="card">${files.map(f=>`<button class="row" onclick="closeSheet();S.bdStep=1;render(true)"><div class="icb" style="background:var(--ok-bg);color:var(--ok)">${ic('sheet','s')}</div><div class="grow"><div class="t1">${f[0]}</div><div class="t2">${f[1]}</div></div></button>`).join('')}</div><div class="note">${t('bd.pickSub')}</div>`}
 function bdLink(){const v=(document.getElementById('bdlink').value||'').trim();if(!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]{10,}/.test(v)){tk('bd.badLink',0,'alert');return}S.bdStep=1;render(true)}
 function bdFix(){S.bdCols=S.bdCols||{truck:'B',load:'D',pickup:'E',status:'C'};const cols=['A','B','C','D','E','F','G'];return `<h3>${t('bd.fixTitle')}</h3><div class="card">${[['truck','ng.truck'],['load','loadNo'],['pickup','pickup'],['status','f.status']].map(([k,l])=>`<div class="srow"><div class="hd"><div class="t1">${t(l)}</div></div><div class="chips" style="padding:0;flex-wrap:wrap">${cols.map(c=>`<button class="${S.bdCols[k]===c?'on':''}" onclick="S.bdCols['${k}']='${c}';sheet(bdFix())">${c}</button>`).join('')}</div></div>`).join('')}</div><div style="margin-top:12px"><button class="btn primary" onclick="closeSheet();tk('bd.saved',0,'check')">${t('save')}</button></div>`}
@@ -2054,14 +2107,14 @@ function drawCtrl(){
   document.getElementById('jump').innerHTML=[['#/trucks','Trucks (home)'],['#/truck/101','Load in transit'],['#/truck/104','Multi-stop load'],['#/truck/105','Late truck'],['#/truck/103','Empty truck'],['#/approvals','Approvals'],['#/approval/3','Approval: which load?'],['#/map','Map (tracking on)'],['#/mail','Mail'],['#/gchat-setup','Google Chat setup'],['#/notifications','Notifications'],['#/more','More'],['#/settings/tracking','Tracking how-to'],['#/settings/look','Appearance']].map(([h,l])=>`<button class="${c===h?'on':''}" onclick="go('${h}')">${l}</button>`).join('');
   document.getElementById('states').innerHTML=`<div style="font-size:11px;font-weight:700;opacity:.6;margin:2px 0 4px">Plan</div>`+[['trial','Trial (all on)'],['start','Start'],['business','Business'],['fleet','Fleet'],['ended','Trial ended']].map(([k,l])=>`<button class="${S.sub.tier===k?'on':''}" onclick="setSub('${k}')">${l}</button>`).join('')+`<div style="font-size:11px;font-weight:700;opacity:.6;margin:10px 0 4px">Data</div>`+[['normal','Normal'],['loading','Loading'],['offline','Offline'],['empty','New company (no trucks)'],['long','Long names and numbers']].map(([k,l])=>`<button class="${S.demo===k?'on':''}" onclick="S.demo='${k}';setLong(${k==='long'});go('#/trucks');render(true)">${l}</button>`).join('');
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('#layer .bigmap'))closeBig();else closeSheet()}});
 document.addEventListener('click',e=>{if(e.target.closest('.tgkb span,.tgchat .tgmsg'))tk('previewOnly',0,'info')});
 S.device=LS('bb-dev','phone');if(S.company){const c=S.company;S.company=0;switchCompany(c,true)}else loadData();
 window.addEventListener('beforeunload',()=>{Object.keys(S.sending).forEach(id=>finishSend(id));saveData()});document.getElementById('phone').classList.toggle('desk',S.device==='desktop');
 sc().addEventListener('scroll',onScr,{passive:true});
 /* swipe from the left edge = back (like iPhone) */
 (()=>{let sx=null,sy=0,dx=0,lock=0,el=null;const EDGE=26;
- document.addEventListener('touchstart',e=>{const app=document.getElementById('app').getBoundingClientRect();const x=e.touches[0].clientX;if(isRoot(cur())||document.querySelector('#layer .overlay,#layer .tour')||x-app.left>EDGE||!sc().contains(e.target)){sx=null;return}sx=x;sy=e.touches[0].clientY;dx=0;lock=0;el=sc().querySelector('.scr');e.stopPropagation()},{capture:true,passive:true});
+ document.addEventListener('touchstart',e=>{const app=document.getElementById('app').getBoundingClientRect();const x=e.touches[0].clientX;if(isRoot(cur())||document.querySelector('#layer .overlay,#layer .tour,#layer .bigmap')||x-app.left>EDGE||!sc().contains(e.target)){sx=null;return}sx=x;sy=e.touches[0].clientY;dx=0;lock=0;el=sc().querySelector('.scr');e.stopPropagation()},{capture:true,passive:true});
  document.addEventListener('touchmove',e=>{if(sx===null)return;const x=e.touches[0].clientX,y=e.touches[0].clientY;dx=x-sx;if(!lock){if(Math.abs(y-sy)>Math.abs(dx)+6){sx=null;return}if(dx>8)lock=1}if(lock&&el){e.stopPropagation();el.style.animation='none';el.style.transition='none';el.style.transform=`translateX(${Math.max(0,dx)}px)`;el.style.boxShadow='-10px 0 28px rgba(0,0,0,.14)'}},{capture:true,passive:true});
  document.addEventListener('touchend',()=>{if(sx===null)return;const w=sc().offsetWidth;const e0=el;if(lock&&dx>Math.min(110,w*0.3)){e0.style.transition='transform .17s ease-out';e0.style.transform=`translateX(${w}px)`;setTimeout(()=>{const b=sc().querySelector('.scr > .topbar .back, .stickyback .floatback');if(b)b.click();else back()},160)}else if(e0){e0.style.transition='transform .2s ease';e0.style.transform='';setTimeout(()=>{e0.style.transition='';e0.style.boxShadow=''},220)}sx=null;lock=0},{capture:true})})();
 applyLook();if(!location.hash)history.replaceState(null,'','#/trucks');render();
