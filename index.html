@@ -1,32 +1,441 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anna Dispatch: paperwork assistant for truck dispatchers</title>
+<meta name="description" content="Drivers post the BOL and POD in their Telegram groups. Anna Dispatch reads each paper, matches it to the load and prepares the email to the broker. A dispatcher approves every email. Try the demo.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a3b3f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f2b2e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anna Dispatch">
+<meta property="og:title" content="Anna Dispatch: paperwork assistant for truck dispatchers">
+<meta property="og:description" content="Drivers post the BOL and POD in their Telegram groups. Anna Dispatch reads each paper, matches it to the load and prepares the email to the broker. A dispatcher approves every email. Try the demo.">
+<meta property="og:url" content="https://annadispatch.github.io/">
+<meta property="og:image" content="https://annadispatch.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anna Dispatch: the driver posts the BOL, the email to the broker is ready.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a3b3f'/%3E%3Cpath d='M10 7h9l4 4v14H10z' fill='%23fff'/%3E%3Cpath d='M13 15h7M13 19h7' stroke='%230b6e66' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function(){var d=document.documentElement,l='en';d.className='js';
+try{var s=localStorage.getItem('anna-lang');
+if(s==='en'||s==='ru'||s==='uz')l=s;
+else{var a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+for(var i=0;i<a.length;i++){var c=String(a[i]).toLowerCase().split('-')[0];
+if(c==='uz'){l='uz';break}if(c==='ru'||c==='kk'||c==='ky'||c==='tg'){l='ru';break}if(c==='en'){l='en';break}}}
+}catch(e){}
+d.lang=l;})();
+</script>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 680px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
-  .sub { color: #666; margin-top: 0; }
-  a { color: #1a5fb4; }
+:root{
+  --page:#eef2f3;--card:#fff;--text:#0e1726;--text2:#4d586b;--line:#d5e0e3;--line2:#b4c5c9;
+  --accent:#0b6e66;--accent-soft:#dcefed;--head:#0a3b3f;--on-head:#fff;--on-head2:#c3dbd9;--head-line:rgba(255,255,255,.16);
+  --cta:#fff;--on-cta:#0a3b3f;--btn:#0b6e66;--on-btn:#fff;
+  --shot:#eef2f3;--chat:#dde7e9;--bub:#fff;--bub-me:#d3ebe8;--frame:#062a2d;--sheet:#fff;--sheet-line:#b9c5cc;
+  --shadow:0 1px 2px rgba(14,23,38,.05),0 12px 32px -12px rgba(14,23,38,.18);
+  --r:20px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#0d1417;--card:#162024;--text:#eef0f4;--text2:#a9b2be;--line:#243036;--line2:#3a4b52;
+  --accent:#74c8c2;--accent-soft:#143c3d;--head:#0f2b2e;--on-head:#eef0f4;--on-head2:#b3c7c6;--head-line:rgba(255,255,255,.12);
+  --cta:#8fd6d1;--on-cta:#06282b;--btn:#8fd6d1;--on-btn:#06282b;
+  --shot:#0d1417;--chat:#1a2429;--bub:#27343a;--bub-me:#17474a;--frame:#000;--sheet:#e9eef0;--sheet-line:#9eabb2;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.6);
+  color-scheme:dark;
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,picture,svg{display:block}
+img{max-width:100%;height:auto}
+.no-js picture>img:not([src]),.no-js picture:not(:has(img[src])){display:none}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.top :focus-visible{outline-color:var(--on-head)}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:12px;top:-80px;z-index:10;background:var(--cta);color:var(--on-cta);padding:12px 16px;border-radius:12px;font-weight:700}
+.skip:focus{top:12px}
+
+/* top band, like the app's header */
+.top{background:var(--head);color:var(--on-head);border-radius:0 0 28px 28px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.06rem;letter-spacing:-.01em;color:inherit;text-decoration:none;min-height:44px}
+.brand svg{width:32px;height:32px;flex:none}
+.lang{display:flex;gap:2px;padding:3px;border-radius:14px;background:rgba(255,255,255,.1)}
+.lang button{appearance:none;border:0;background:none;color:var(--on-head2);font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.04em;min-width:44px;height:44px;border-radius:11px;cursor:pointer;padding:0 8px}
+.lang button[aria-pressed=true]{background:var(--cta);color:var(--on-cta)}
+.no-js .lang{display:none}
+.hero{display:grid;gap:36px;padding:22px 0 0}
+.eyebrow{color:var(--on-head2);font-size:.95rem;line-height:1.4;max-width:30em}
+h1{font-size:clamp(2.05rem,8.6vw,4.1rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin-top:14px;text-wrap:balance}
+.lead{margin-top:18px;color:var(--on-head2);font-size:1.03rem;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;background:var(--btn);color:var(--on-btn);font-weight:700;font-size:1.08rem;text-decoration:none;letter-spacing:-.01em}
+.top .btn{background:var(--cta);color:var(--on-cta)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{filter:brightness(1.06)}
+.more{color:var(--on-head);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.note{margin-top:14px;font-size:.9rem;color:var(--on-head2);display:flex;gap:8px;align-items:flex-start}
+.note::before{content:"";width:8px;height:8px;border-radius:50%;background:#f0b34a;flex:none;margin-top:.5em}
+
+/* hero picture: the paper comes in, the answer goes out */
+.hv{position:relative;width:min(100%,340px);margin:0 auto -150px;padding:0 26px}
+.phone{border:8px solid var(--frame);border-radius:38px;overflow:hidden;background:var(--shot);box-shadow:0 30px 60px -20px rgba(0,0,0,.55);aspect-ratio:390/844}
+.phone img{width:100%;height:auto}
+.bub{position:absolute;background:var(--bub);color:var(--text);border-radius:16px;padding:9px 12px;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);font-size:.86rem;line-height:1.3;font-weight:600;display:flex;gap:10px;align-items:center;border:1px solid var(--line)}
+.bub small,.msg small{display:block;font-size:.72rem;font-weight:700;color:#8f4508;letter-spacing:.01em}
+.bub small.an,.msg small.an{color:var(--accent)}
+@media (prefers-color-scheme:dark){.bub small,.msg small{color:#f0a868}}
+.bub .sheet{width:30px;height:38px}
+.b1{left:0;top:15%;border-bottom-left-radius:5px;transform:rotate(-2deg)}
+.b2{right:0;top:55%;border-bottom-right-radius:5px;transform:rotate(1.5deg)}
+.sheet{flex:none}
+.sheet rect{fill:var(--sheet);stroke:var(--sheet-line)}
+.sheet .ln{stroke:var(--sheet-line);stroke-width:3;stroke-linecap:round}
+.sheet .sg{stroke:#0b6e66;stroke-width:2;fill:none;stroke-linecap:round}
+
+main section{padding:72px 0 0}
+.after-hero{padding-top:210px}
+h2{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;text-wrap:balance;max-width:17em}
+.intro{margin-top:14px;color:var(--text2);max-width:36em}
+
+/* the paper's way */
+.path{margin-top:40px}
+.stop{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding-bottom:44px}
+.stop::before,.stop::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line2)}
+.stop::after{background:var(--accent);transform-origin:top}
+.stop.last{padding-bottom:0}
+.stop.last::before,.stop.last::after{display:none}
+.node{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--page);display:grid;place-items:center;font-weight:800;font-size:1.05rem;position:relative;z-index:1}
+.stop h3{font-size:1.28rem;line-height:1.2;letter-spacing:-.02em;font-weight:750;padding-top:9px}
+.stop p{margin-top:8px;color:var(--text2)}
+.stop .vis{grid-column:2;margin-top:18px;min-width:0}
+.shot{background:var(--shot);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);max-width:390px}
+.shot img{width:100%}
+.shot+.chat{margin-top:12px}
+.chat{background:var(--chat);border:1px solid var(--line2);border-radius:var(--r);padding:12px 12px 14px;max-width:390px;box-shadow:var(--shadow)}
+.chat-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line2)}
+.chat-h .num{width:36px;height:36px;border-radius:11px;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;font-weight:800;font-size:.8rem;flex:none}
+.chat-h b{display:block;font-size:.95rem;line-height:1.2}
+.chat-h span span{display:block;font-size:.78rem;color:var(--text2);line-height:1.3}
+.msg{background:var(--bub);border-radius:16px;padding:9px 12px;width:fit-content;max-width:86%;font-size:.95rem;line-height:1.35;font-weight:600;box-shadow:0 1px 1px rgba(14,23,38,.08)}
+.msg.me{margin-left:auto;background:var(--bub-me);border-bottom-right-radius:5px}
+.msg.an{border-bottom-left-radius:5px;margin-top:8px}
+.msg .sheet{width:112px;height:142px;margin:6px 0 4px;transform:rotate(-1.5deg);filter:drop-shadow(0 4px 8px rgba(14,23,38,.18))}
+.msg.sm .sheet{width:40px;height:50px}
+.msg .cap{display:block;font-size:.78rem;color:var(--text2);font-weight:500}
+.pathend{margin:26px 0 0 60px;color:var(--text2);font-size:.98rem;padding:12px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;color:var(--text);width:fit-content;max-width:calc(100% - 60px)}
+
+/* the rest of the day */
+.part{margin-top:44px;border-top:1px solid var(--line2);padding-top:18px}
+.part>h3{font-size:.84rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:10px}
+.part>h3 svg{width:22px;height:22px}
+.items{display:grid;gap:44px;margin-top:22px}
+.item h4{font-size:1.28rem;line-height:1.2;letter-spacing:-.02em;font-weight:750;margin:0}
+.item p{margin-top:8px;color:var(--text2);max-width:30em}
+.item .shot{margin-top:18px}
+
+/* Gmail */
+.gmail{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 22px;box-shadow:var(--shadow)}
+.gmail h2{font-size:clamp(1.5rem,5vw,2rem)}
+.gmail p{margin-top:14px;max-width:44em}
+.gmail ul{margin-top:10px;display:grid;gap:10px;max-width:44em}
+.gmail li{position:relative;padding-left:26px}
+.gmail li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.gmail .pp{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-top:8px}
+
+/* status */
+.status{background:var(--head);color:var(--on-head);border-radius:28px;padding:36px 22px}
+.status p{margin-top:14px;color:var(--on-head2);max-width:38em}
+.status .btn{background:var(--cta);color:var(--on-cta);margin-top:24px}
+.status :focus-visible{outline-color:var(--on-head)}
+
+footer{padding:44px 0 56px;color:var(--text2);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
+footer nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-weight:600}
+
+@media (max-width:359px){
+  .wrap{padding:0 16px}
+  .brand{font-size:.95rem;gap:8px;white-space:nowrap}
+  .brand svg{width:28px;height:28px}
+}
+@media (min-width:600px){
+  .wrap{padding:0 32px}
+  .gmail,.status{padding:40px}
+  .items{grid-template-columns:1fr 1fr;gap:48px 40px}
+  .items.one{grid-template-columns:1fr}
+  .items.one .item{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:start}
+  .items.one .item .shot{grid-column:2;grid-row:1/4;margin-top:0}
+}
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:40px;padding-top:44px}
+  .hv{margin:0 auto -230px;width:min(100%,380px);padding:0 34px}
+  .after-hero{padding-top:150px}
+  main section{padding-top:110px}
+  .path{margin-top:56px}
+  .stop{grid-template-columns:44px minmax(0,1fr) 390px;column-gap:28px;padding-bottom:64px;align-items:start}
+  .stop h3{font-size:1.5rem;grid-column:2}
+  .stop p{grid-column:2;max-width:26em;font-size:1.05rem}
+  .stop .vis{grid-column:3;grid-row:1/4;margin-top:0}
+  .pathend{margin-left:72px}
+  .part{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 40px;padding-top:26px;align-items:start}
+  .part>h3{position:sticky;top:20px}
+  .hero>div:first-child{padding-bottom:76px}
+  h1{margin-top:18px}
+  .items{margin-top:0}
+  .item h4{font-size:1.4rem}
+  .lead{font-size:1.12rem}
+}
+
+/* small motion, once; nothing moves without JS or with reduced motion */
+@media (prefers-reduced-motion:no-preference){
+  .anim .stop::after{transform:scaleY(0);transition:transform .9s cubic-bezier(.3,.7,.2,1) .15s}
+  .anim .stop .node{background:var(--card);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);transition:background .4s,color .4s}
+  .anim .stop h3,.anim .stop p,.anim .stop .vis{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+  .anim .stop .vis{transition-delay:.12s}
+  .anim .stop.in::after{transform:none}
+  .anim .stop.in .node{background:var(--accent);color:var(--page)}
+  .anim .stop.in h3,.anim .stop.in p,.anim .stop.in .vis{opacity:1;transform:none}
+  .anim .b1,.anim .b2{opacity:0;transition:opacity .5s ease .5s,translate .5s ease .5s;translate:0 10px}
+  .anim .b2{transition-delay:1.5s}
+  .anim.go .b1,.anim.go .b2{opacity:1;translate:0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<h1>Anna Dispatch</h1>
-<p class="sub">A paperwork assistant for small trucking companies and dispatchers.</p>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
 
-<p>Drivers post bills of lading (BOL) and proofs of delivery (POD) in their Telegram groups. Anna Dispatch reads each paper, matches it to the right load, and prepares the email to the broker. A dispatcher approves every email with one tap before it is sent.</p>
+<header class="top">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="./" aria-label="Anna Dispatch">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M10.5 7h8l4 4v14h-12z" fill="#0a3b3f"/><path d="M13.5 15.5h6M13.5 19.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        Anna Dispatch
+      </a>
+      <div class="lang" role="group" aria-label="Language" data-al="langs">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha" aria-pressed="false">UZ</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow" data-i="eyebrow">A paperwork assistant for small trucking companies and dispatchers.</p>
+        <h1 data-i="h1">The driver posts the BOL. The email to the broker is ready.</h1>
+        <p class="lead" data-i="lead">Drivers post bills of lading (BOL) and proofs of delivery (POD) in their Telegram groups. Anna Dispatch reads each paper, matches it to the right load, and prepares the email to the broker. A dispatcher approves every email with one tap before it is sent.</p>
+        <div class="acts">
+          <a class="btn" href="demo/"><span data-i="cta">Try the demo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="more" href="#path" data-i="how">See how it works</a>
+        </div>
+        <p class="note"><span data-i="note">A demo with made-up data. Not open for customers yet.</span></p>
+      </div>
+      <div class="hv">
+        <div class="phone"><picture><source data-n="approval" media="(prefers-color-scheme: dark)"><img data-n="approval" width="390" height="844" alt="Demo screen: the BOL from truck 101 is matched to load 4821930, the email to the broker is written, and below is the button Approve and send." fetchpriority="high" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/approval.webp"><img src="img/en/l/approval.webp" width="390" height="844" alt="Demo screen: the BOL from truck 101 is matched to load 4821930, the email to the broker is written, and below is the button Approve and send."></picture></noscript></div>
+        <div class="bub b1" aria-hidden="true"><svg class="sheet" viewBox="0 0 60 76"><rect x="1" y="1" width="58" height="74" rx="5"/><path class="ln" d="M10 14h24M10 24h40M10 33h40M10 42h30M10 51h40"/><path class="sg" d="M34 63c4-6 6 3 9-1s4-4 7-1"/></svg><span><small data-i="c.driver">Driver</small>BOL</span></div>
+        <div class="bub b2" aria-hidden="true"><span><small class="an">Anna</small>BOL: 4821930</span></div>
+      </div>
+    </div>
+  </div>
+</header>
 
-<h2>Gmail access</h2>
-<p>When a dispatcher connects Gmail, it is used to:</p>
-<ul>
-  <li>show the dispatcher's own mailbox in the Anna Dispatch app (read, reply, write, archive);</li>
-  <li>find the broker's email thread for a load, and read the broker's replies in that thread;</li>
-  <li>send the approved pickup or delivery email from the dispatcher's own address.</li>
-</ul>
-<p>Teams on Google Workspace can also use Google Chat inside the app.</p>
-<p>Nothing is sent without the dispatcher's approval. Access can be removed at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<main id="main">
+  <section class="after-hero" id="path">
+    <div class="wrap">
+      <h2 data-i="p.h2">One paper, from the driver’s photo to the broker’s inbox</h2>
+      <p class="intro" data-i="p.intro">The example is load 4821930 from the demo, Dallas to Atlanta. It is made up, like everything in the demo.</p>
+      <ol class="path">
+        <li class="stop">
+          <span class="node" aria-hidden="true">1</span>
+          <h3 data-i="s1.h">The driver posts the BOL</h3>
+          <p data-i="s1.p">He takes a photo of the paper and posts it in the truck’s Telegram group. He needs no new app.</p>
+          <div class="vis">
+            <div class="chat">
+              <div class="chat-h"><span class="num" aria-hidden="true">101</span><span><b data-i="c.group">Truck 101</b><span data-i="c.sub">group in Telegram</span></span></div>
+              <div class="msg me"><small data-i="c.driver">Driver</small><svg class="sheet" viewBox="0 0 60 76" aria-hidden="true"><rect x="1" y="1" width="58" height="74" rx="4"/><path class="ln" d="M10 14h24M10 24h40M10 33h40M10 42h30M10 51h40"/><path class="sg" d="M34 63c4-6 6 3 9-1s4-4 7-1"/></svg><span class="cap" data-i="c.photo">Photo of the BOL</span></div>
+            </div>
+          </div>
+        </li>
+        <li class="stop">
+          <span class="node" aria-hidden="true">2</span>
+          <h3 data-i="s2.h">Anna reads it and finds the load</h3>
+          <p data-i="s2.p">She reads the paper and matches it to the right load. If she can not tell which load it is, she asks the dispatcher to pick.</p>
+          <div class="vis"><figure class="shot"><picture><source data-n="match" media="(prefers-color-scheme: dark)"><img data-n="match" width="374" height="235" alt="Demo screen: the photo of the BOL and the line Matched to load 4821930, Dallas to Atlanta." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/match.webp"><img src="img/en/l/match.webp" width="374" height="235" alt="Demo screen: the photo of the BOL and the line Matched to load 4821930, Dallas to Atlanta."></picture></noscript></figure></div>
+        </li>
+        <li class="stop">
+          <span class="node" aria-hidden="true">3</span>
+          <h3 data-i="s3.h">The email to the broker is ready</h3>
+          <p data-i="s3.p">A reply in the broker’s own email thread, from your address, with the paper attached. You can edit it before it goes.</p>
+          <div class="vis"><figure class="shot"><picture><source data-n="email" media="(prefers-color-scheme: dark)"><img data-n="email" width="374" height="387" alt="Demo screen: the email to the broker with the BOL and the seal photo attached." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/email.webp"><img src="img/en/l/email.webp" width="374" height="387" alt="Demo screen: the email to the broker with the BOL and the seal photo attached."></picture></noscript></figure></div>
+        </li>
+        <li class="stop">
+          <span class="node" aria-hidden="true">4</span>
+          <h3 data-i="s4.h">The dispatcher taps Approve</h3>
+          <p data-i="s4.p">Nothing goes to the broker until someone on the team taps Approve. After the tap there are a few seconds to undo.</p>
+          <div class="vis"><figure class="shot"><picture><source data-n="approve" media="(prefers-color-scheme: dark)"><img data-n="approve" width="374" height="64" alt="Demo screen: the button Approve and send." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/approve.webp"><img src="img/en/l/approve.webp" width="374" height="64" alt="Demo screen: the button Approve and send."></picture></noscript></figure></div>
+        </li>
+        <li class="stop last">
+          <span class="node" aria-hidden="true">5</span>
+          <h3 data-i="s5.h">The driver gets “BOL: 4821930”</h3>
+          <p data-i="s5.p">The broker has the email. The driver sees in his group that the paper arrived and is on the right load.</p>
+          <div class="vis">
+            <figure class="shot"><picture><source data-n="sent" media="(prefers-color-scheme: dark)"><img data-n="sent" width="374" height="80" alt="Demo screen: Sent to Bluepeak Freight. Driver told BOL: 4821930." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/sent.webp"><img src="img/en/l/sent.webp" width="374" height="80" alt="Demo screen: Sent to Bluepeak Freight. Driver told BOL: 4821930."></picture></noscript></figure>
+            <div class="chat">
+              <div class="chat-h"><span class="num" aria-hidden="true">101</span><span><b data-i="c.group">Truck 101</b><span data-i="c.sub">group in Telegram</span></span></div>
+              <div class="msg me sm"><small data-i="c.driver">Driver</small><svg class="sheet" viewBox="0 0 60 76" aria-hidden="true"><rect x="1" y="1" width="58" height="74" rx="4"/><path class="ln" d="M10 14h24M10 24h40M10 33h40M10 42h30M10 51h40"/><path class="sg" d="M34 63c4-6 6 3 9-1s4-4 7-1"/></svg></div>
+              <div class="msg an"><small class="an">Anna</small>BOL: 4821930</div>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="pathend" data-i="p.end">A POD at delivery goes the same way.</p>
+    </div>
+  </section>
 
-<p><a href="privacy.html">Privacy policy</a></p>
+  <section id="day">
+    <div class="wrap">
+      <h2 data-i="d.h2">The rest of the day</h2>
+      <p class="intro" data-i="d.intro">Papers are Anna’s main job. This is what she does around them.</p>
+
+      <div class="part">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6v3M4.6 10.6l2 2M19.4 10.6l-2 2"/></svg><span data-i="part.m">Morning</span></h3>
+        <div class="items one">
+          <article class="item">
+            <h4 data-i="i1.h">Morning questions</h4>
+            <p data-i="i1.p">In the morning each driver gets a short question in his group. You see who answered and who is still silent. What happened overnight is in one summary.</p>
+            <figure class="shot"><picture><source data-n="morning" media="(prefers-color-scheme: dark)"><img data-n="morning" width="390" height="588" alt="Demo screen: morning questions. Three drivers have not answered yet, two answered in Uzbek and in Russian." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/morning.webp"><img src="img/en/l/morning.webp" width="390" height="588" alt="Demo screen: morning questions. Three drivers have not answered yet, two answered in Uzbek and in Russian."></picture></noscript></figure>
+          </article>
+        </div>
+      </div>
+
+      <div class="part">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M5.6 18.4l1.5-1.5M16.9 7.1l1.5-1.5"/></svg><span data-i="part.d">Day</span></h3>
+        <div class="items">
+          <article class="item">
+            <h4 data-i="i2.h">Load info to the driver, in his language</h4>
+            <p data-i="i2.p">Send the next load from the app: his language first, English below. You read the message before it goes.</p>
+            <figure class="shot"><picture><source data-n="loadinfo" media="(prefers-color-scheme: dark)"><img data-n="loadinfo" width="390" height="549" alt="Demo screen: the message with the next load for the driver, Uzbek first, with Cancel and Send below." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/loadinfo.webp"><img src="img/en/l/loadinfo.webp" width="390" height="549" alt="Demo screen: the message with the next load for the driver, Uzbek first, with Cancel and Send below."></picture></noscript></figure>
+          </article>
+          <article class="item">
+            <h4 data-i="i3.h">Late and empty trucks</h4>
+            <p data-i="i3.p">A truck that runs late, or stands empty with no next load, comes to the top of your list.</p>
+            <figure class="shot"><picture><source data-n="home" media="(prefers-color-scheme: dark)"><img data-n="home" width="390" height="517" alt="Demo screen: the overnight summary, the morning check-in, and a list with an empty truck and a late truck." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/home.webp"><img src="img/en/l/home.webp" width="390" height="513" alt="Demo screen: the overnight summary, the morning check-in, and a list with an empty truck and a late truck."></picture></noscript></figure>
+          </article>
+          <article class="item">
+            <h4 data-i="i4.h">All trucks on one map</h4>
+            <p data-i="i4.p">Positions come from your tracking: Samsara, Motive, Dream ELD, TT ELD or Geotab. Without tracking Anna still works.</p>
+            <figure class="shot"><picture><source data-n="map" media="(prefers-color-scheme: dark)"><img data-n="map" width="390" height="440" alt="Demo screen: a map of the United States with the trucks on it and the list of drivers below." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/map.webp"><img src="img/en/l/map.webp" width="390" height="440" alt="Demo screen: a map of the United States with the trucks on it and the list of drivers below."></picture></noscript></figure>
+          </article>
+          <article class="item">
+            <h4 data-i="i5.h">Mail in the app</h4>
+            <p data-i="i5.p">Your mailbox next to the trucks. An email about a load shows the load number. Read, reply and write without leaving the app.</p>
+            <figure class="shot"><picture><source data-n="mail" media="(prefers-color-scheme: dark)"><img data-n="mail" width="390" height="528" alt="Demo screen: the mailbox with emails from brokers and their load numbers." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/mail.webp"><img src="img/en/l/mail.webp" width="390" height="528" alt="Demo screen: the mailbox with emails from brokers and their load numbers."></picture></noscript></figure>
+          </article>
+        </div>
+      </div>
+
+      <div class="part">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span data-i="part.n">Night</span></h3>
+        <div class="items one">
+          <article class="item">
+            <h4 data-i="i6.h">At night she tells the driver whom to call</h4>
+            <p data-i="i6.p">Anna does not phone anyone. When a driver writes about a breakdown at night, she tells him which company number to call, from a list you keep, and alerts the team.</p>
+            <figure class="shot"><picture><source data-n="call" media="(prefers-color-scheme: dark)"><img data-n="call" width="358" height="265" alt="Demo screen: a driver writes in Uzbek that the truck broke down. Anna answers in Uzbek and English with the number to call." loading="lazy" decoding="async"></picture><noscript><picture><source media="(prefers-color-scheme: dark)" srcset="img/en/d/call.webp"><img src="img/en/l/call.webp" width="358" height="265" alt="Demo screen: a driver writes in Uzbek that the truck broke down. Anna answers in Uzbek and English with the number to call."></picture></noscript></figure>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gmail">
+    <div class="wrap">
+      <div class="gmail">
+        <h2 data-i="g.h2">Gmail access</h2>
+        <p data-i="g.p1">When a dispatcher connects Gmail, it is used to:</p>
+        <ul>
+          <li data-i="g.l1">show the dispatcher's own mailbox in the Anna Dispatch app (read, reply, write, archive);</li>
+          <li data-i="g.l2">find the broker's email thread for a load, and read the broker's replies in that thread;</li>
+          <li data-i="g.l3">send the approved pickup or delivery email from the dispatcher's own address.</li>
+        </ul>
+        <p data-i="g.p2">Teams on Google Workspace can also use Google Chat inside the app.</p>
+        <p data-i="g.p3">Nothing is sent without the dispatcher's approval. Access can be removed at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+        <p><a class="pp" href="privacy.html" data-i="pp">Privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <div class="status">
+        <h2 data-i="st.h2">For now it is a demo</h2>
+        <p data-i="st.p">Anna Dispatch is not open for customers yet. The demo shows a made-up company with made-up trucks, drivers, loads and emails. Tap through it on your phone: nothing in it is real and nothing is sent.</p>
+        <a class="btn" href="demo/"><span data-i="cta">Try the demo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Anna Dispatch</b>. <span data-i="f.line">Telegram bot and app for small trucking companies.</span></span>
+    <nav aria-label="Anna Dispatch">
+      <a href="demo/" data-i="f.demo">Demo</a>
+      <a href="privacy.html" data-i="pp">Privacy policy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+var T={"ru":{"title":"Anna Dispatch: помощник диспетчера по документам","desc":"Водители кидают BOL и POD в группы в Telegram. Anna Dispatch читает документ, находит груз и готовит письмо брокеру. Каждое письмо подтверждает диспетчер. Откройте демо.","skip":"К содержанию","langs":"Язык","eyebrow":"Помощник по документам для небольших транспортных компаний и диспетчеров.","h1":"Водитель кинул BOL. Письмо брокеру готово.","lead":"Водители кидают BOL (накладная при погрузке) и POD (подтверждение доставки) в свои группы в Telegram. Anna Dispatch читает каждый документ, находит нужный груз и готовит письмо брокеру. Диспетчер подтверждает каждое письмо одним нажатием, и только потом оно уходит.","cta":"Открыть демо","how":"Как это работает","note":"Это демо, все данные выдуманы. Для клиентов пока не открыто.","c.group":"Машина 101","c.sub":"группа в Telegram","c.driver":"Водитель","c.photo":"Фото BOL","p.h2":"Один документ: от фото водителя до почты брокера","p.intro":"Пример: груз 4821930 из демо, из Далласа в Атланту. Он выдуман, как и всё в демо.","s1.h":"Водитель кидает BOL","s1.p":"Он фотографирует документ и кидает фото в группу машины в Telegram. Новое приложение ему не нужно.","s2.h":"Анна читает документ и находит груз","s2.p":"Она читает документ и привязывает его к нужному грузу. Если непонятно, какой это груз, она просит диспетчера выбрать.","s3.h":"Письмо брокеру готово","s3.p":"Ответ в цепочке писем с брокером, с вашего адреса, документ приложен. Перед отправкой письмо можно поправить.","s4.h":"Диспетчер нажимает «Подтвердить»","s4.p":"Пока кто-то из команды не нажмёт «Подтвердить», брокеру ничего не уходит. После нажатия есть несколько секунд на отмену.","s5.h":"Водитель получает «BOL: 4821930»","s5.p":"Письмо у брокера. Водитель видит в группе, что документ дошёл и привязан к нужному грузу.","p.end":"POD на выгрузке проходит тот же путь.","d.h2":"Остальной день","d.intro":"Главная работа Анны: документы. Вот что она делает кроме них.","part.m":"Утро","part.d":"День","part.n":"Ночь","i1.h":"Утренние вопросы","i1.p":"Утром каждый водитель получает короткий вопрос в своей группе. Вы видите, кто ответил, а кто пока молчит. Что было ночью, собрано в одну сводку.","i2.h":"Информация по грузу на языке водителя","i2.p":"Отправьте следующий груз прямо из приложения: сначала на языке водителя, ниже на английском. Перед отправкой вы читаете сообщение.","i3.h":"Опоздания и пустые машины","i3.p":"Машина, которая опаздывает или стоит пустая без следующего груза, поднимается наверх списка.","i4.h":"Все машины на одной карте","i4.p":"Местоположение берётся из вашего трекинга: Samsara, Motive, Dream ELD, TT ELD или Geotab. Без трекинга Анна тоже работает.","i5.h":"Почта в приложении","i5.p":"Ваш почтовый ящик рядом с машинами. В письме по грузу виден номер груза. Читайте, отвечайте и пишите, не выходя из приложения.","i6.h":"Ночью она говорит водителю, кому звонить","i6.p":"Анна сама никому не звонит. Если водитель ночью пишет о поломке, она говорит ему, на какой номер компании звонить, по списку, который ведёте вы, и предупреждает команду.","g.h2":"Доступ к Gmail","g.p1":"Когда диспетчер подключает Gmail, он используется, чтобы:","g.l1":"показывать почтовый ящик самого диспетчера в приложении Anna Dispatch (чтение, ответ, новое письмо, архив);","g.l2":"находить цепочку писем с брокером по грузу и читать ответы брокера в этой цепочке;","g.l3":"отправлять подтверждённое письмо о погрузке или доставке с адреса самого диспетчера.","g.p2":"Команды на Google Workspace могут также пользоваться Google Chat внутри приложения.","g.p3":"Без подтверждения диспетчера ничего не отправляется. Доступ можно убрать в любой момент на странице <a href=\"https://myaccount.google.com/permissions\">myaccount.google.com/permissions<\/a>.","pp":"Политика конфиденциальности","st.h2":"Пока это демо","st.p":"Anna Dispatch пока не открыта для клиентов. В демо выдуманная компания, выдуманные машины, водители, грузы и письма. Пройдитесь по нему с телефона: там нет ничего настоящего и ничего никуда не отправляется.","f.demo":"Демо","f.line":"Бот и приложение в Telegram для небольших транспортных компаний."},"uz":{"title":"Anna Dispatch: dispetcher uchun hujjat yordamchisi","desc":"Haydovchilar BOL va POD’ni Telegram guruhiga tashlaydi. Anna Dispatch hujjatni o‘qiydi, yukni topadi va brokerga xat tayyorlaydi. Har bir xatni dispetcher tasdiqlaydi. Demoni oching.","skip":"Asosiy qismga o‘tish","langs":"Til","eyebrow":"Kichik yuk tashish kompaniyalari va dispetcherlar uchun hujjat yordamchisi.","h1":"Haydovchi BOL tashladi. Brokerga xat tayyor.","lead":"Haydovchilar BOL (yuklashdagi yuk xati) va POD’ni (yetkazib berish hujjati) Telegramdagi guruhiga tashlaydi. Anna Dispatch har bir hujjatni o‘qiydi, kerakli yukka bog‘laydi va brokerga xat tayyorlaydi. Har bir xatni dispetcher bir bosishda tasdiqlaydi, shundan keyingina u ketadi.","cta":"Demoni ochish","how":"Qanday ishlaydi","note":"Bu demo, hamma ma’lumot o‘ylab topilgan. Mijozlar uchun hali ochilmagan.","c.group":"Mashina 101","c.sub":"Telegramdagi guruh","c.driver":"Haydovchi","c.photo":"BOL rasmi","p.h2":"Bitta hujjat: haydovchi rasmidan broker pochtasigacha","p.intro":"Misol: demodagi 4821930 yuk, Dallasdan Atlantaga. U ham demodagi hamma narsa kabi o‘ylab topilgan.","s1.h":"Haydovchi BOL tashlaydi","s1.p":"U hujjatni rasmga olib, mashinaning Telegram guruhiga tashlaydi. Unga yangi ilova kerak emas.","s2.h":"Anna hujjatni o‘qib, yukni topadi","s2.p":"U hujjatni o‘qiydi va kerakli yukka bog‘laydi. Qaysi yuk ekani aniq bo‘lmasa, dispetcherdan tanlashni so‘raydi.","s3.h":"Brokerga xat tayyor","s3.p":"Broker bilan yozishma ichidagi javob, sizning manzilingizdan, hujjat biriktirilgan. Yuborishdan oldin xatni tahrirlasa bo‘ladi.","s4.h":"Dispetcher “Tasdiqlash”ni bosadi","s4.p":"Jamoadan kimdir “Tasdiqlash”ni bosmaguncha brokerga hech narsa ketmaydi. Bosgandan keyin bekor qilishga bir necha soniya bor.","s5.h":"Haydovchiga “BOL: 4821930” keladi","s5.p":"Xat brokerda. Haydovchi guruhda hujjat yetib kelganini va kerakli yukka bog‘langanini ko‘radi.","p.end":"Yukni tushirgandagi POD ham xuddi shu yo‘ldan o‘tadi.","d.h2":"Kunning qolgan qismi","d.intro":"Annaning asosiy ishi hujjatlar. Bundan tashqari u mana bularni qiladi.","part.m":"Ertalab","part.d":"Kunduzi","part.n":"Kechasi","i1.h":"Ertalabki savollar","i1.p":"Ertalab har bir haydovchiga o‘z guruhida qisqa savol keladi. Kim javob bergani, kim hali jim ekani ko‘rinib turadi. Kechasi nima bo‘lgani bitta xulosada.","i2.h":"Yuk ma’lumoti haydovchining tilida","i2.p":"Keyingi yukni ilovaning o‘zidan yuboring: avval haydovchining tilida, pastida inglizcha. Yuborishdan oldin xabarni o‘qib chiqasiz.","i3.h":"Kechikayotgan va bo‘sh mashinalar","i3.p":"Kechikayotgan yoki keyingi yuksiz bo‘sh turgan mashina ro‘yxatning tepasiga chiqadi.","i4.h":"Hamma mashina bitta xaritada","i4.p":"Joylashuv sizning trekingingizdan olinadi: Samsara, Motive, Dream ELD, TT ELD yoki Geotab. Trekingsiz ham Anna ishlayveradi.","i5.h":"Pochta ilovaning ichida","i5.p":"Pochtangiz mashinalar yonida. Yuk haqidagi xatda yuk raqami ko‘rinib turadi. Ilovadan chiqmasdan o‘qing, javob bering, yozing.","i6.h":"Kechasi haydovchiga kimga qo‘ng‘iroq qilishni aytadi","i6.p":"Anna o‘zi hech kimga qo‘ng‘iroq qilmaydi. Haydovchi kechasi mashina buzilganini yozsa, Anna siz tuzgan ro‘yxatdan kompaniyaning qaysi raqamiga qo‘ng‘iroq qilishni aytadi va jamoani ogohlantiradi.","g.h2":"Gmail’ga ruxsat","g.p1":"Dispetcher Gmail’ni ulaganda, u quyidagilar uchun ishlatiladi:","g.l1":"dispetcherning o‘z pochtasini Anna Dispatch ilovasida ko‘rsatish (o‘qish, javob berish, yozish, arxivlash);","g.l2":"yuk bo‘yicha broker bilan yozishmani topish va shu yozishmadagi broker javoblarini o‘qish;","g.l3":"tasdiqlangan yuklash yoki yetkazib berish xatini dispetcherning o‘z manzilidan yuborish.","g.p2":"Google Workspace’dagi jamoalar ilova ichida Google Chat’dan ham foydalanishi mumkin.","g.p3":"Dispetcher tasdiqlamasa, hech narsa yuborilmaydi. Ruxsatni istalgan payt <a href=\"https://myaccount.google.com/permissions\">myaccount.google.com/permissions<\/a> sahifasida olib tashlash mumkin.","pp":"Maxfiylik siyosati","st.h2":"Hozircha bu demo","st.p":"Anna Dispatch mijozlar uchun hali ochilmagan. Demoda o‘ylab topilgan kompaniya, mashinalar, haydovchilar, yuklar va xatlar bor. Telefoningizda bosib ko‘ring: u yerda hech narsa haqiqiy emas va hech narsa hech qayerga yuborilmaydi.","f.demo":"Demo","f.line":"Kichik yuk tashish kompaniyalari uchun Telegram bot va ilova."}};
+var A={"en":{"approval":"Demo screen: the BOL from truck 101 is matched to load 4821930, the email to the broker is written, and below is the button Approve and send.","match":"Demo screen: the photo of the BOL and the line Matched to load 4821930, Dallas to Atlanta.","email":"Demo screen: the email to the broker with the BOL and the seal photo attached.","approve":"Demo screen: the button Approve and send.","sent":"Demo screen: Sent to Bluepeak Freight. Driver told BOL: 4821930.","morning":"Demo screen: morning questions. Three drivers have not answered yet, two answered in Uzbek and in Russian.","loadinfo":"Demo screen: the message with the next load for the driver, Uzbek first, with Cancel and Send below.","home":"Demo screen: the overnight summary, the morning check-in, and a list with an empty truck and a late truck.","map":"Demo screen: a map of the United States with the trucks on it and the list of drivers below.","mail":"Demo screen: the mailbox with emails from brokers and their load numbers.","call":"Demo screen: a driver writes in Uzbek that the truck broke down. Anna answers in Uzbek and English with the number to call."},"ru":{"approval":"Экран демо: BOL с машины 101 привязан к грузу 4821930, письмо брокеру написано, внизу кнопка «Подтвердить и отправить».","match":"Экран демо: фото BOL и строка о том, что он привязан к грузу 4821930, Даллас, Атланта.","email":"Экран демо: письмо брокеру, приложены BOL и фото пломбы.","approve":"Экран демо: кнопка «Подтвердить и отправить».","sent":"Экран демо: отправлено брокеру Bluepeak Freight, водителю написано BOL: 4821930.","morning":"Экран демо: утренние вопросы. Трое водителей ещё не ответили, двое ответили на узбекском и на русском.","loadinfo":"Экран демо: сообщение водителю со следующим грузом, сначала на узбекском, внизу кнопки отмены и отправки.","home":"Экран демо: ночная сводка, утренние вопросы и список с пустой машиной и опаздывающей машиной.","map":"Экран демо: карта США с машинами и список водителей под ней.","mail":"Экран демо: почтовый ящик с письмами брокеров и номерами грузов.","call":"Экран демо: водитель пишет на узбекском, что машина сломалась. Анна отвечает на узбекском и английском, на какой номер звонить."},"uz":{"approval":"Demo ekrani: 101-mashinadan kelgan BOL 4821930 yukka bog‘langan, brokerga xat yozilgan, pastda tasdiqlash tugmasi.","match":"Demo ekrani: BOL rasmi va 4821930 yukka bog‘langani haqidagi qator, Dallas, Atlanta.","email":"Demo ekrani: brokerga xat, BOL va plomba rasmi biriktirilgan.","approve":"Demo ekrani: tasdiqlab yuborish tugmasi.","sent":"Demo ekrani: Bluepeak Freight brokeriga yuborildi, haydovchiga BOL: 4821930 deb yozildi.","morning":"Demo ekrani: ertalabki savollar. Uch haydovchi hali javob bermagan, ikkitasi o‘zbekcha va ruscha javob bergan.","loadinfo":"Demo ekrani: haydovchiga keyingi yuk haqida xabar, avval o‘zbekcha, pastda bekor qilish va yuborish tugmalari.","home":"Demo ekrani: tungi xulosa, ertalabki savollar va bo‘sh mashina bilan kechikayotgan mashina turgan ro‘yxat.","map":"Demo ekrani: mashinalar ko‘rsatilgan AQSh xaritasi va pastida haydovchilar ro‘yxati.","mail":"Demo ekrani: brokerlar xatlari va yuk raqamlari turgan pochta.","call":"Demo ekrani: haydovchi mashina buzilganini yozadi. Anna o‘zbekcha va inglizcha qaysi raqamga qo‘ng‘iroq qilishni aytadi."}};
+var SIZES=/*SIZES*/{"en":{"approval":[390,844],"match":[374,235],"email":[374,387],"approve":[374,64],"sent":[374,80],"home":[390,517],"morning":[390,588],"map":[390,440],"mail":[390,528],"loadinfo":[390,549],"call":[358,265]},"ru":{"approval":[390,844],"match":[374,235],"email":[374,387],"approve":[374,64],"sent":[374,80],"home":[390,538],"morning":[390,588],"map":[390,440],"mail":[390,528],"loadinfo":[390,567],"call":[358,264]},"uz":{"approval":[390,844],"match":[374,214],"email":[374,387],"approve":[374,64],"sent":[374,80],"home":[390,521],"morning":[390,588],"map":[390,440],"mail":[390,528],"loadinfo":[390,567],"call":[358,264]}}/*END*/;
+var d=document,root=d.documentElement,EN={};
+var els=d.querySelectorAll('[data-i]'),i;
+for(i=0;i<els.length;i++){var k=els[i].getAttribute('data-i');if(!(k in EN))EN[k]=els[i].innerHTML}
+EN.title=d.title;EN.langs='Language';
+var meta=d.querySelector('meta[name=description]');EN.desc=meta.content;
+function tx(l,k){return l==='en'?EN[k]:(T[l]&&T[l][k])||EN[k]}
+function apply(l){
+  root.lang=l;
+  for(var i=0;i<els.length;i++)els[i].innerHTML=tx(l,els[i].getAttribute('data-i'));
+  d.title=tx(l,'title');meta.content=tx(l,'desc');
+  var g=d.querySelectorAll('[data-al]');
+  for(i=0;i<g.length;i++)g[i].setAttribute('aria-label',tx(l,g[i].getAttribute('data-al')));
+  var im=d.querySelectorAll('img[data-n]');
+  for(i=0;i<im.length;i++){var n=im[i].getAttribute('data-n'),s=SIZES[l]&&SIZES[l][n];
+    if(s){im[i].width=s[0];im[i].height=s[1]}
+    im[i].alt=(A[l]&&A[l][n])||A.en[n]||'';
+    var so=im[i].parentNode.querySelector('source');
+    if(so)so.srcset='img/'+l+'/d/'+n+'.webp';
+    im[i].src='img/'+l+'/l/'+n+'.webp'}
+  var b=d.querySelectorAll('.lang button');
+  for(i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',b[i].getAttribute('data-lang')===l?'true':'false');
+}
+apply(root.lang||'en');
+d.querySelector('.lang').addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('button[data-lang]'):null;if(!t)return;
+  var l=t.getAttribute('data-lang');try{localStorage.setItem('anna-lang',l)}catch(x){}
+  apply(l);
+});
+// the paper's way lights up once while you scroll
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){
+  root.classList.add('anim');
+  var io=new IntersectionObserver(function(en){
+    for(var i=0;i<en.length;i++)if(en[i].isIntersecting){en[i].target.classList.add('in');io.unobserve(en[i].target)}
+  },{rootMargin:'0px 0px -18% 0px',threshold:.12});
+  var st=d.querySelectorAll('.stop');for(i=0;i<st.length;i++)io.observe(st[i]);
+  requestAnimationFrame(function(){root.classList.add('go')});
+}
+})();
+</script>
 </body>
 </html>
